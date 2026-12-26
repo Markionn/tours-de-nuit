@@ -5,7 +5,9 @@ html{background:var(--fond);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100svh;background:var(--fond);color:var(--texte);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#outil{position:fixed;inset:0;width:100%;height:100svh;border:0;background:light-dark(#f3f5f9,#0f141b);color-scheme:light dark}
+/* sous l'heure et la batterie de l'iPhone : une bande foncée, l'outil commence en dessous */
+body:has(#outil)::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:#0b2c55;z-index:5}
+#outil{position:fixed;inset:env(safe-area-inset-top) 0 0;width:100%;height:calc(100svh - env(safe-area-inset-top));border:0;background:light-dark(#f3f5f9,#0f141b);color-scheme:light dark}
 
 .ac{min-height:100svh;display:grid;align-items:center;justify-items:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));
  background:var(--fond)}

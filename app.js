@@ -58,6 +58,8 @@ const poser = (paquet) => new Promise((ok, non) => {
   f.onload = () => {
     clearTimeout(t); const d = f.contentDocument, h = d && d.querySelector('header'); if (!h) return non(new Error('page'));
     const m = d.createElement('div'); m.className = 'ap-m'; m.innerHTML = MENU; h.append(m);
+    // la barre d'onglets de l'outil laisse la place au trait du bas de l'iPhone
+    { const j = document.createElement('i'); j.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-bottom)'; document.body.append(j); d.documentElement.style.setProperty('--bas', j.offsetHeight + 'px'); j.remove(); }
     const b = m.querySelector('.ap-b'), l = m.querySelector('.ap-l'), etat = (o) => { l.hidden = !o; b.setAttribute('aria-expanded', String(o)); if (o) l.querySelector('button').focus(); };
     b.onclick = () => etat(l.hidden); d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { etat(false); b.focus(); } });
     d.addEventListener('pointerdown', (e) => { if (!m.contains(e.target)) etat(false); }); f.contentWindow.addEventListener('blur', () => etat(false));
