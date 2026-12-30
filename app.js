@@ -64,7 +64,7 @@ const poser = (paquet) => new Promise((ok, non) => {
     b.onclick = () => etat(l.hidden); d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { etat(false); b.focus(); } });
     d.addEventListener('pointerdown', (e) => { if (!m.contains(e.target)) etat(false); }); f.contentWindow.addEventListener('blur', () => etat(false));
     l.onclick = (e) => { const q = e.target.dataset.ap; if (!q) return; etat(false); if (q === 'copie') copie(); else if (q === 'reprise') $('#reprise').click(); else verrouiller(); };
-    document.documentElement.style.setProperty('--fond', getComputedStyle(h).backgroundColor); document.querySelector('meta[name=theme-color]').content = '#0a5fb4'; ok();
+    document.documentElement.style.setProperty('--fond', getComputedStyle(h).backgroundColor); document.querySelector('meta[name=theme-color]').content = '#0050aa'; ok();
   };
   racine.replaceChildren(f); racine.hidden = false;
 });
