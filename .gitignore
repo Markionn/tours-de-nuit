@@ -1,3 +1,7 @@
 paquet*.json
 node_modules
 *.txt
+sortie
+kb.json
+temps.json
+Tours de nuit*.html

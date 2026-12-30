@@ -86,3 +86,10 @@ html.ac-vt::view-transition-old(root),html.ac-vt::view-transition-new(root){anim
 .ac-fort{background:#ffe600!important;color:#00295c!important;box-shadow:0 10px 26px #01030b73}
 .ac-fort.charge{background:#ffe60033!important;color:#fff!important}
 .ac-inter input:checked+i{background:#2a76d8}
+
+/* téléchargement : la vraie progression, sur le bouton ou sous « Ouverture… » */
+.ac-ligne{height:6px;border-radius:999px;background:linear-gradient(#ffe600,#ffe600) 0 0/calc(var(--av,0)*100%) 100% no-repeat,#ffffff24;opacity:0;transition:opacity .2s}.ac-av .ac-ligne{opacity:1}
+.ac-av .ac-fort.charge::before{animation:none;background:#2a76d8;transform:scaleX(var(--av,0));transition:transform .15s linear}
+.ac-bulle:has(button){display:flex;align-items:center;gap:12px;padding:6px 6px 6px 18px}.ac-bulle[hidden]{display:none!important}
+.ac-bulle button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#0050aa;color:#fff;font-weight:640;cursor:pointer}
+.ac-bulle:has(button){top:auto;bottom:calc(env(safe-area-inset-bottom) + 84px)}

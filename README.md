@@ -13,6 +13,13 @@ Ce dépôt ne contient aucune donnée lisible : tout l'outil est dans `donnees.b
 
 ## Mettre à jour l'outil
 
-`node outils/chiffrer.mjs paquet.json` écrit `donnees.bin`. Le paquet est un JSON : `page` (HTML de l'outil) et `maj` (date). Ne jamais ajouter le paquet au dépôt.
+La page de référence est celle de l'artefact « Tours de nuit ». L'appli et le fichier à envoyer par e-mail en sont tirés, sans rien réécrire :
+
+1. `node outils/assembler.mjs index.html kb.json temps.json sortie/` écrit `paquet.json` et `Tours de nuit.html`. Ils sont lisibles : ne jamais les ajouter au dépôt.
+2. `node outils/chiffrer.mjs sortie/paquet.json` compresse, chiffre et écrit `outil.bin` et `outil.json`. Les deux vont dans le même commit.
+
+L'appli garde l'outil sur l'appareil et regarde `outil.json` pour savoir s'il a changé. Elle s'ouvre donc tout de suite, même avec un mauvais réseau, et propose « Mettre à jour » quand une nouvelle version est prête.
+
+`donnees.bin` est l'ancien format. Il reste le temps que les appareils déjà installés passent à la nouvelle coque, puis il pourra être supprimé.
 
 Bibliothèques : pdf.js (Apache 2.0), liste de mots BIP-39 (paquet bip39, ISC).
