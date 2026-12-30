@@ -93,3 +93,6 @@ html.ac-vt::view-transition-old(root),html.ac-vt::view-transition-new(root){anim
 .ac-bulle:has(button){display:flex;align-items:center;gap:12px;padding:6px 6px 6px 18px}.ac-bulle[hidden]{display:none!important}
 .ac-bulle button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#0050aa;color:#fff;font-weight:640;cursor:pointer}
 .ac-bulle:has(button){top:auto;bottom:calc(env(safe-area-inset-bottom) + 84px)}
+
+/* jour ou nuit choisi dans l'outil : la bande du haut suit */
+:root[data-mode=light] body:has(#outil)::before{color-scheme:light}:root[data-mode=dark] body:has(#outil)::before{color-scheme:dark}

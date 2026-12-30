@@ -15,7 +15,7 @@ Ce dépôt ne contient aucune donnée lisible : tout l'outil est dans `donnees.b
 
 La page de référence est celle de l'artefact « Tours de nuit ». L'appli et le fichier à envoyer par e-mail en sont tirés, sans rien réécrire :
 
-1. `node outils/assembler.mjs index.html kb.json temps.json sortie/` écrit `paquet.json` et `Tours de nuit.html`. Ils sont lisibles : ne jamais les ajouter au dépôt.
+1. `node outils/assembler.mjs index.html kb.json temps.json sortie/` écrit `paquet.json` et `Tours de nuit.html`. Le second n'a pas les numéros de téléphone. Ils sont lisibles : ne jamais les ajouter au dépôt.
 2. `node outils/chiffrer.mjs sortie/paquet.json` compresse, chiffre et écrit `outil.bin` et `outil.json`. Les deux vont dans le même commit.
 
 L'appli garde l'outil sur l'appareil et regarde `outil.json` pour savoir s'il a changé. Elle s'ouvre donc tout de suite, même avec un mauvais réseau, et propose « Mettre à jour » quand une nouvelle version est prête.
