@@ -80,7 +80,7 @@ const poser = (paquet) => new Promise((ok, non) => {
 });
 
 // ---------- mémoire de l'appareil (nuits, chauffeurs, règles…) : copie chiffrée d'un appareil à l'autre
-const A_MOI = /^(tmsNuit1|toursZones1|kbLocal1|kbSeed1|hist1|chf1|chfV|rmq1|gom1|resv1|att1|tx1|mch1|por1|quais1|quaisPlan1|quaisTiko1|rapNF|animFin|gemGem1|fusionTab|memMig_.*)$/;
+const A_MOI = /^(tmsNuit1|toursZones1|kbLocal1|kbSeed1|hist1|chf1|chfV|rmq1|gom1|resv1|att1|tx1|mch1|por1|quais1|quaisPlan1|quaisTiko1|rapNF|animFin|reel1|gemGem1|fusionTab|memMig_.*)$/;
 const memoire = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (A_MOI.test(k)) o[k] = localStorage.getItem(k); } return o; };
 async function copie() {
   try {
